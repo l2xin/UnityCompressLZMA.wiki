@@ -13,9 +13,8 @@ using UnityEngine;
 using System.Collections;  
 using YZL.Compress.GZip;  
 using YZL.Compress.LZMA;  
-public class Test : MonoBehaviour {  
-  
-  
+public class Test : MonoBehaviour 
+{  
     /// <summary>  
     /// 请使用异步压缩或者解压。  
     /// </summary>  
@@ -40,6 +39,7 @@ public class Test : MonoBehaviour {
         }  
     }  
 }  
+
 值得注意：如果你要使用上面的代码，你要保证你的工程目录中也有跟我一样位置的一个music.mp3文件。函数调用都是传入两个地址和一个回调委托。前两个参数好理解，就是源文件路径和经过操作后的存储路径。第三个参数是进度回调委托。类型为 public delegate void ProgressDelegate(long fileSize, long processSize);
 
 fileSize：表示文件总大小,processSize：表示进度当前大小。processSize / fileSize 就表示整个操作的进度了。
@@ -49,7 +49,7 @@ fileSize：表示文件总大小,processSize：表示进度当前大小。proces
 void ShowProgress(long all,long now)  
 {  
      double progress = (double)now /all;  
-     Debug.Log("当前进度为: "   progress);  
+     Debug.Log("当前进度为: "  + progress);  
 }  
 
 值得注意的事情是：因为有两个压缩方式GZIP和LZMA，在实际工程中只会选其一。
