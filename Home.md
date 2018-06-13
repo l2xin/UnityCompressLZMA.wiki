@@ -9,7 +9,7 @@ GZIP 官网下载地址 ：http://icsharpcode.github.io/SharpZipLib/
 
 下面我主要是给出一个例子讲解如何使用这两个压缩库：
 
-using UnityEngine;  
+`using UnityEngine;  
 using System.Collections;  
 using YZL.Compress.GZip;  
 using YZL.Compress.LZMA;  
@@ -38,7 +38,7 @@ public class Test : MonoBehaviour
             GZipFile.DeCompressAsync(Application.dataPath   "/music.gzip", Application.dataPath   "/gzipmusic.mp3", null);  
         }  
     }  
-}  
+}  `
 
 值得注意：如果你要使用上面的代码，你要保证你的工程目录中也有跟我一样位置的一个music.mp3文件。函数调用都是传入两个地址和一个回调委托。前两个参数好理解，就是源文件路径和经过操作后的存储路径。第三个参数是进度回调委托。类型为 public delegate void ProgressDelegate(long fileSize, long processSize);
 
