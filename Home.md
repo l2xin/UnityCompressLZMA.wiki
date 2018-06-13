@@ -47,11 +47,11 @@ fileSize：表示文件总大小,processSize：表示进度当前大小。proces
 
 支持进度回调就可以干很多事情了，比如：在压缩的时候可以显示进度条等等。
 
-void ShowProgress(long all,long now)  
-{  
-     double progress = (double)now /all;  
-     Debug.Log("当前进度为: "  + progress);  
-}  
+void ShowProgress(long all, long now)
+{
+    double progress = (double)now / all;
+    Debug.Log("当前进度为: " + progress);
+}
 
 值得注意的事情是：因为有两个压缩方式GZIP和LZMA，在实际工程中只会选其一。
 
