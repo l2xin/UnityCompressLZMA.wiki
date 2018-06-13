@@ -13,32 +13,33 @@ using UnityEngine;
 using System.Collections;  
 using YZL.Compress.GZip;  
 using YZL.Compress.LZMA;  
-public class Test : MonoBehaviour
-{
+public class Test : MonoBehaviour {  
+  
+  
     /// <summary>  
     /// 请使用异步压缩或者解压。  
     /// </summary>  
-    void OnGUI()
-    {
-        if (GUI.Button(new Rect(Screen.width / 2 - 210, 200, 140, 80), "LMZA压缩文件"))
-        {
-            LZMAFile.CompressAsync(Application.dataPath   "/music.mp3", Application.dataPath   "/music.lzma", null);
-        }
-
-        if (GUI.Button(new Rect(Screen.width / 2   70, 200, 140, 80), "GZIP压缩文件"))
-        {
-            GZipFile.CompressAsync(Application.dataPath   "/music.mp3", Application.dataPath   "/music.gzip", null);
-        }
-        if (GUI.Button(new Rect(Screen.width / 2 - 210, 320, 140, 80), "LMZA解压文件"))
-        {
-            LZMAFile.DeCompressAsync(Application.dataPath   "/music.lzma", Application.dataPath   "/lzmamusic.mp3", null);
-        }
-        if (GUI.Button(new Rect(Screen.width / 2   70, 320, 140, 80), "GZIP解压文件"))
-        {
-            GZipFile.DeCompressAsync(Application.dataPath   "/music.gzip", Application.dataPath   "/gzipmusic.mp3", null);
-        }
-    }
-}
+    void OnGUI()  
+    {  
+        if (GUI.Button(new Rect(Screen.width/2 - 210 , 200, 140, 80), "LMZA压缩文件"))  
+        {  
+            LZMAFile.CompressAsync(Application.dataPath   "/music.mp3", Application.dataPath   "/music.lzma", null);  
+        }  
+  
+        if (GUI.Button(new Rect(Screen.width / 2   70, 200, 140, 80), "GZIP压缩文件"))  
+        {  
+            GZipFile.CompressAsync(Application.dataPath   "/music.mp3", Application.dataPath   "/music.gzip", null);  
+        }  
+        if (GUI.Button(new Rect(Screen.width / 2 - 210, 320, 140, 80), "LMZA解压文件"))  
+        {  
+            LZMAFile.DeCompressAsync(Application.dataPath   "/music.lzma", Application.dataPath   "/lzmamusic.mp3", null);  
+        }  
+        if (GUI.Button(new Rect(Screen.width / 2   70, 320, 140, 80), "GZIP解压文件"))  
+        {  
+            GZipFile.DeCompressAsync(Application.dataPath   "/music.gzip", Application.dataPath   "/gzipmusic.mp3", null);  
+        }  
+    }  
+}  
 
 值得注意：如果你要使用上面的代码，你要保证你的工程目录中也有跟我一样位置的一个music.mp3文件。函数调用都是传入两个地址和一个回调委托。前两个参数好理解，就是源文件路径和经过操作后的存储路径。第三个参数是进度回调委托。类型为 public delegate void ProgressDelegate(long fileSize, long processSize);
 
